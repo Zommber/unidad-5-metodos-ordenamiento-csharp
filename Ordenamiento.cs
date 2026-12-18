@@ -13,7 +13,6 @@ public static class Ordenamiento {
             limite=ultimo;
         }
     }
-    // Pivote central por posición. Recurre sobre la partición menor.
     public static void Quicksort(int[] a) { Quick(a,0,a.Length-1); }
     static void Quick(int[] a,int l,int r) {
         while(l<r) {
@@ -27,7 +26,6 @@ public static class Ordenamiento {
             else { if(i<r) Quick(a,i,r); r=j; }
         }
     }
-    // Saltos de Shell: n/2, n/4, ..., 1.
     public static void ShellSort(int[] a) {
         for(int h=a.Length/2;h>0;h/=2)
             for(int i=h;i<a.Length;i++) {
@@ -36,7 +34,6 @@ public static class Ordenamiento {
                 a[j]=v;
             }
     }
-    // LSD estable, 4 pasadas de 8 bits. XOR transforma el signo.
     public static void Radix(int[] a) {
         int[] b=new int[a.Length]; int[] count=new int[256];
         for(int s=0;s<32;s+=8) {
@@ -53,7 +50,6 @@ public static class Ordenamiento {
     static void CopyCount(BinaryReader r,BinaryWriter w,long count) {
         for(long i=0;i<count;i++) w.Write(r.ReadInt32());
     }
-    // Mezcla estable de dos series consecutivas de un archivo.
     static void Merge(BinaryReader x,BinaryReader y,BinaryWriter w,long nx,long ny) {
         int a=0,b=0;
         if(nx>0) a=x.ReadInt32();
@@ -65,7 +61,6 @@ public static class Ordenamiento {
         if(nx>0) { w.Write(a); CopyCount(x,w,nx-1); }
         if(ny>0) { w.Write(b); CopyCount(y,w,ny-1); }
     }
-    // Cada lector avanza por una serie vecina. La detección natural guarda solo longitudes.
     static List<long> Runs(string path) {
         List<long> runs=new List<long>();
         using(BinaryReader r=Reader(path)) {
@@ -117,7 +112,6 @@ public static class Ordenamiento {
         public int Value,Run;
         public int CompareTo(Node other) { int c=Value.CompareTo(other.Value); return c!=0?c:Run.CompareTo(other.Run); }
     }
-    // Intercalación externa de varias vías. Ordena bloques de 8192 enteros y usa una cola ordenada.
     public static void Intercalacion(string input,string output,string dir) {
         List<string> paths=new List<string>();
         try {

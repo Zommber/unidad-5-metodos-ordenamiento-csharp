@@ -1,45 +1,31 @@
 # Unidad 5. Métodos de ordenamiento
 
-Proyecto de práctica en C#. Implementa Burbuja, Quicksort, ShellSort, Radix LSD y tres métodos externos que trabajan con archivos binarios.
+Aplicación de Windows Forms en C# para visualizar el ordenamiento y comparar el rendimiento de siete métodos.
 
-## Ejecutar
+## Iniciar
 
-Con el SDK de .NET 8, desde esta carpeta:
+En Windows, instala el SDK de .NET 8. Desde la carpeta del proyecto ejecuta
 
-```text
-dotnet run -c Release -- resultados
-```
+    dotnet run -c Release
 
-También se puede compilar en Windows con el compilador de .NET Framework desde esta carpeta:
+## Usar la ventana
 
-```text
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /optimize+ /out:Banco.exe Ordenamiento.cs Programa.cs
-.\Banco.exe resultados
-```
+1. En **Banco de pruebas**, selecciona el tamaño, el orden y el método. **Todos** incluye todas las alternativas.
+2. Pulsa **Ejecutar pruebas**. La tabla muestra CPU, tiempo transcurrido y repeticiones. La gráfica compara los órdenes por tamaño.
+3. Usa **Cancelar** para detener el banco al terminar la ejecución actual. Los resultados completados permanecen disponibles.
+4. Usa **Exportar CSV** para guardar resultados. **Abrir CSV** carga mediciones guardadas, incluidas las originales.
+5. En **Demostración**, genera una muestra, selecciona un método y pulsa **Ordenar** para comparar la entrada con el resultado.
 
-El programa escribe `resultados/mediciones.csv` y reemplaza ese archivo si ya existe. Puede tardar varios minutos por Burbuja y las mezclas en disco. Los archivos de trabajo se crean en una carpeta temporal única dentro de la ruta indicada y se eliminan al finalizar correctamente.
+## Medición
 
-## Archivos
+El banco usa 10 000, 50 000 y 100 000 enteros en orden aleatorio, ascendente y descendente. Cada combinación se repite hasta acumular 300 ms de tiempo transcurrido o alcanzar 5 000 repeticiones. La preparación y la verificación quedan fuera del intervalo medido. Los métodos externos trabajan con archivos temporales.
 
-- `Ordenamiento.cs` contiene los algoritmos.
-- `Programa.cs` genera datos, mide CPU y tiempo transcurrido, y verifica cada resultado.
-- `mediciones.csv` conserva las mediciones originales del reporte. Guárdelo en otra carpeta antes de volver a ejecutar si desea conservarlo.
-- `guiones-video.md` contiene dos guiones para preparar las grabaciones.
+La CPU del proceso tiene resolución limitada y puede incluir actividad de la interfaz. El tiempo transcurrido refleja también las esperas de disco. Las mediciones dependen del equipo y de la caché.
 
-## Diseño de la prueba
+mediciones.csv conserva las pruebas originales realizadas con .NET Framework. Windows Forms usa .NET 8 y puede producir tiempos diferentes.
 
-Se prueban 10 000, 50 000 y 100 000 enteros con semilla 20261218 + n. Los órdenes ascendente y descendente se derivan del mismo conjunto aleatorio. Cada combinación se repite hasta acumular 300 ms de tiempo transcurrido o llegar a 5 000 repeticiones. CPU y tiempo transcurrido se promedian por ejecución. La preparación de datos y la verificación quedan fuera del intervalo. En métodos externos se incluye el trabajo con archivos temporales.
+## Material de la unidad
 
-La CPU se mide con `Process.TotalProcessorTime` y puede tener resolución limitada. La caché del sistema y la carga del equipo influyen en los resultados. Las pruebas originales se ejecutaron en Windows con un AMD Ryzen 5 4600H y el compilador de .NET Framework en modo optimizado. Las nuevas mediciones pueden variar según el runtime y el equipo.
-
-## Variantes
-
-- Burbuja limita el recorrido al último intercambio.
-- Quicksort usa pivote central por posición y recurre sobre la partición menor.
-- ShellSort usa saltos por mitades.
-- Radix procesa cuatro bytes y admite enteros de 32 bits con signo.
-- Intercalación ordena bloques de 8192 enteros con Array.Sort y combina cabeceras de varios archivos. Array.Sort no garantiza estabilidad.
-- Mezcla directa duplica la longitud de las series en cada pasada.
-- Mezcla natural detecta series ascendentes y mezcla pares. Los dos métodos de mezcla guardan longitudes de series en RAM y favorecen la serie izquierda en empates.
-
-Los archivos contienen enteros de 32 bits en formato binario de .NET. El programa verifica resultados contra Array.Sort, incluyendo una muestra inicial con valores negativos, repetidos y extremos.
+- presentaciones/ contiene los PowerPoint de las tareas 5.1 y 5.2.
+- guiones-video.md contiene los guiones para explicar el funcionamiento en pantalla.
+- capturas/ contiene vistas de la aplicación.
