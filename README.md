@@ -8,6 +8,12 @@ En Windows, instala el SDK de .NET 8. Desde la carpeta del proyecto ejecuta
 
     dotnet run -c Release
 
+## Abrir el diseñador visual
+
+Abre Unidad5.sln en Visual Studio 2022 con la carga de trabajo Desarrollo de escritorio de .NET. En el Explorador de soluciones, haz clic derecho en Form1.cs y selecciona Ver diseñador. También puedes pulsar Shift+F7.
+
+Form1.Designer.cs contiene la disposición de los controles. Form1.cs gestiona las acciones de la ventana.
+
 ## Usar la ventana
 
 1. En **Banco de pruebas**, selecciona el tamaño, el orden y el método. **Todos** incluye todas las alternativas.
@@ -29,3 +35,4 @@ mediciones.csv conserva las pruebas originales realizadas con .NET Framework. Wi
 - presentaciones/ contiene los PowerPoint de las tareas 5.1 y 5.2.
 - guiones-video.md contiene los guiones para explicar el funcionamiento en pantalla.
 - capturas/ contiene vistas de la aplicación.
+

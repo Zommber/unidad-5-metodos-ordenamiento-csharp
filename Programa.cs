@@ -7,7 +7,7 @@ internal static class Programa {
     static int Main(string[] args) {
         ApplicationConfiguration.Initialize();
         if(args.Length==3 && args[0]=="--captura") {
-            using var ventana=new VentanaPrincipal();
+            using var ventana=new Form1();
             ventana.CargarArchivo(args[1]);
             using var temporizador=new System.Windows.Forms.Timer { Interval=1200 };
             int paso=0;
@@ -27,7 +27,7 @@ internal static class Programa {
         }
         if (args.Length==2 && args[0]=="--verificar") {
             try {
-                using var ventana=new VentanaPrincipal();
+                using var ventana=new Form1();
                 var resultados=BancoPruebas.Ejecutar(new[]{80},new[]{0,1,2},
                     new[]{0,1,2,3,4,5,6},null,System.Threading.CancellationToken.None,0,1);
                 foreach(int i in new[]{0,1,2,3,4,5,6}) {
@@ -43,7 +43,7 @@ internal static class Programa {
                 return 1;
             }
         }
-        Application.Run(new VentanaPrincipal());
+        Application.Run(new Form1());
         return 0;
     }
     static void Capturar(Form ventana,string ruta) {
@@ -54,3 +54,4 @@ internal static class Programa {
         imagen.Save(ruta,System.Drawing.Imaging.ImageFormat.Png);
     }
 }
+

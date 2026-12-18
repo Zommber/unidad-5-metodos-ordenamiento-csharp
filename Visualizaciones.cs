@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -5,6 +6,7 @@ using System.Linq;
 using System.Windows.Forms;
 
 public sealed class GraficaCpu : Panel {
+    [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public Resultado[] Datos { get; set; }=Array.Empty<Resultado>();
     static readonly Color[] Colores={Color.FromArgb(0,127,134),Color.FromArgb(82,121,181),Color.FromArgb(194,118,50)};
     public GraficaCpu() { DoubleBuffered=true; BackColor=Color.White; Dock=DockStyle.Fill; }
@@ -53,6 +55,7 @@ public sealed class GraficaCpu : Panel {
 
 public sealed class BarrasDatos : Panel {
     public string Titulo { get; set; }="";
+    [Browsable(false), DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public int[] Valores { get; set; }=Array.Empty<int>();
     public BarrasDatos() { DoubleBuffered=true; BackColor=Color.White; Margin=new Padding(4); }
     protected override void OnPaint(PaintEventArgs e) {
@@ -76,3 +79,4 @@ public sealed class BarrasDatos : Panel {
         }
     }
 }
+
